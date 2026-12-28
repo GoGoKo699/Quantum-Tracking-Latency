@@ -62,10 +62,12 @@ Use $`d`$ for a possible value of the click lag $`N`$. The first changed arrival
 For $`0\le r\lt 1`$, both eigenvalues $`c,-r`$ of $`A`$ have modulus below one. The probability of at least $`d`$ silent inputs is $`S_d=\|A^d|0\rangle\|^2`$, with $`S_0=1`$ and $`S_d\to0`$. Of the two click outcomes, only $`|0,1\rangle`$ can occur on input $`b`$. Its amplitude after $`d`$ silences is $`h_d=(rs,u)A^d|0\rangle`$. Thus
 
 ```math
- \Pr(N=d)=|h_d|^2=S_d-S_{d+1},\qquad
- h(z)=\sum_{d\ge0}h_d z^d
- =(rs,u)(I-zA)^{-1}|0\rangle
- =\frac{s(r+z)}{(1-cz)(1+rz)} .
+\begin{aligned}
+ \Pr(N=d)&=|h_d|^2=S_d-S_{d+1},\\
+ h(z)&=\sum_{d\ge0}h_d z^d\\
+ &=(rs,u)(I-zA)^{-1}|0\rangle\\
+ &=\frac{s(r+z)}{(1-cz)(1+rz)} .
+\end{aligned}
 ```
 
 On the unit circle, $`|r+z|=|1+rz|`$. Expanding $`|h(z)|^2=s^2/|1-cz|^2`$ gives the autocorrelations used in the [converse](converse.md),
