@@ -23,3 +23,7 @@ For the present score, storing a carrier and applying the old decision rule to i
 [Quantum delayed syndrome decoding](https://github.com/GoGoKo699/Quantum-Delayed-Syndrome-Decoder/blob/5d7d21f5b54628a9df9f1ea59066d14395204722/science/model.md) also retains a qubit. It receives an exact parity syndrome before deciding a logical bit. No such side information arrives here.
 
 The specific contribution is the joint comparison of two deadlines under one per-label loss. The [count inequality](../science/converse.md) applies to arbitrary causal reports. A [positive certificate](../science/certificate.md) gives equality for the one-qubit device, while the [classical evidence recursion](../science/classical.md) proves a strict gap. These statements concern rare flips at fixed squared overlap one half.
+
+## Predictive work at the tracking optimum
+
+The [work model](https://github.com/GoGoKo699/Quantum-Predictive-Work-Hierarchy/blob/8657208e729a3c46d73066f60d55e36a39032979/science/model.md) fixes the pre-input convention. Its hierarchy optimizes prediction without a reporting deadline. The [joint bound](../science/prediction.md) uses equality in the tracking certificate to constrain the memory of any instrument that also meets the error target. The textbook ingredients are the channel and conditioning results in the [learning guide](../learning/README.md).

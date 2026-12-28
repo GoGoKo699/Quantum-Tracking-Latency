@@ -187,3 +187,5 @@ Builds on M18, M28 · W 1.2 · [Classical](../science/classical.md)
 Reconcile the immediate benchmark, one-slot equality and classical gap. Explain why their scope excludes finite-rate optimality and a universal overlap law.
 
 Builds on M15, M26, M29 · W 2.2–2.3 · [Synthesis](../science/README.md)
+
+Apply the equality case to [prediction](../science/prediction.md). Track the first opposite report, reconstruct the surviving overlaps and use W 5.35–5.36 to check the direction of the work bound.

@@ -25,3 +25,7 @@ No data, sampling, network calls during the test or specialized hardware are nee
 **Causality.** Exhaust all admissible single-switch output strings up to nine carriers using only the unchanged-prefix constraint. Independently form the [Gram matrix](../science/converse.md) for a detector that tests the old sign until its first click, including the no-click outcome. For lengths 2 through 39 check every diagonal sum, the residual identity and positivity up to numerical precision.
 
 **Certificates.** Polynomial remainders check the [two sign reductions](../science/certificate.md) exactly. Rational arithmetic verifies both [classical tangent margins](../science/classical.md). Finite tests cover selected cases. The proofs establish the limits and the quantifiers over memory and policies.
+
+## Check the first-report boundary
+
+Run `python verification/prefix.py`. For blocks of four and nine, [this independent test](prefix.py) uses complex unitary updates, both with and without false alarms. It constructs the full first-report effects, including the no-report outcome, and separately evolves every silent prefix. The two Gram calculations agree within $`10^{-12}`$ after subtracting the extra endpoint. The check fails if that subtraction is omitted. These finite identities test the indexing in the [prediction proof](../science/prediction.md). The limiting uniqueness argument is analytic.
