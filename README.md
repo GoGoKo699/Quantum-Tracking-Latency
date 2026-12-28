@@ -1,0 +1,38 @@
+# One tick makes quantum memory useful
+
+A source sends a qubit each tick. A slowly switching classical sign selects either $`|0\rangle`$ or $`|+\rangle`$. How many labels will a receiver get wrong if it must give an answer every tick?
+
+**An immediate answer needs only one classical bit of memory to attain the leading optimum. Allow one more arrival and a single retained qubit beats every receiver that stores only classical data.** The same qubit reaches the leading limit even against unrestricted quantum memory.
+
+| Deadline | Retained memory | Mean errors per flip in the rare-switch limit |
+| --- | --- | --- |
+| Immediate | One bit, optimal even with arbitrary quantum storage | [1](science/model.md) |
+| One tick later | Unlimited adaptive classical record | [At least 0.94246](science/classical.md) |
+| One tick later | One qubit and one sign bit | [≈ 0.718438](science/receiver.md), [optimal](science/converse.md) |
+
+The sign starts fair and flips independently with probability $`p`$ at each tick. Every report is final. The table divides long-run mean error per slot by $`p`$ and then takes $`p`$ down to zero. The classical lower bound applies to the lower limit. The exact delayed classical optimum is open here.
+
+## Why a later click can help
+
+Imagine that the sign changes on Tuesday. A receiver using one tick of delay reports Monday's sign on Tuesday. A click on Tuesday that immediately changes the reported sign puts the boundary **one day too early**. A click on Wednesday places it exactly. The [receiver](science/receiver.md) mixes the incoming qubit with a retained amplitude so these two possibilities have different weights. Each tick uses one two-qubit unitary and readout, with a reset on a click.
+
+## Reading routes
+
+- [Scientific account](science/README.md) · [Experiment and theorem](science/model.md) · [Sharp lower bound](science/certificate.md)
+- [Learning guide](learning/README.md) · [30 milestones](learning/milestones.md)
+- [Related work](references/README.md) · [Bibliography](references/references.bib) · [Retrieval guide](llms.txt)
+
+## Reproduce the checks
+
+With Python 3.10 or later, run from the repository root
+
+```bash
+python -m pip install -r verification/requirements.txt
+python verification/check.py
+```
+
+The [verification guide](verification/README.md) explains the stationary calculation, finite-block checks and exact arithmetic. The theorem concerns ideal measurements at squared overlap one half. It gives no finite-switching-rate optimality guarantee.
+
+## Purpose
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
