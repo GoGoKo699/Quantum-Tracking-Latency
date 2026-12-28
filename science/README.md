@@ -11,6 +11,7 @@ Consider an isolated switch. The last three inputs are old, new, new. A one-step
 | Could arbitrary quantum processing beat this update? | [Count the opposite reports and retain the input overlaps](converse.md) |
 | What fixes the exact minimum? | [A positive matrix inequality saturated by the receiver](certificate.md) |
 | Can unlimited classical histories imitate it? | [Likelihood recursion and two rational tangents](classical.md) |
+| How much predictive information survives sharp tracking? | [First opposite reports, equality and conditional entropy](prediction.md) |
 
 ## The common quantity
 

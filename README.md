@@ -16,6 +16,10 @@ The sign starts fair and flips independently with probability $`p`$ at each tick
 
 Imagine that the sign changes on Tuesday. A receiver using one tick of delay reports Monday's sign on Tuesday. A click on Tuesday that immediately changes the reported sign puts the boundary **one day too early**. A click on Wednesday places it exactly. The [receiver](science/receiver.md) mixes the incoming qubit with a retained amplitude so these two possibilities have different weights. Each tick uses one two-qubit unitary and readout, with a reset on a click.
 
+## Can the best tracker also predict as well?
+
+The [predictive work problem](https://github.com/GoGoKo699/Quantum-Predictive-Work-Hierarchy) scores the same stream just before each arrival. The receiver at $`r=0`$ makes one error per flip in the limit. Tuning it to the sharp tracking error costs about $`0.195865p`$ in predictive work per tick. **No causal instrument can reduce this leading cost while keeping the sharp error.** The [proof](science/prediction.md) uses the first opposite report to determine what can remain in memory.
+
 ## Reading routes
 
 - [Scientific account](science/README.md) · [Experiment and theorem](science/model.md) · [Sharp lower bound](science/certificate.md)
@@ -29,6 +33,7 @@ With Python 3.10 or later, run from the repository root
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/check.py
+python verification/prefix.py
 ```
 
 The [verification guide](verification/README.md) explains the stationary calculation, finite-block checks and exact arithmetic. The theorem concerns ideal measurements at squared overlap one half. It gives no finite-switching-rate optimality guarantee.

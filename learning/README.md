@@ -24,3 +24,9 @@ Now keep a coherent amplitude after silence. On the first changed input the rece
 ## What remains to prove
 
 A single switch is a useful example. The [model](../science/model.md) justifies its use in a lower bound by first fixing a block length. The [receiver](../science/receiver.md) separately shows why recurrent changes have the predicted leading cost. Finally the proof must allow arbitrary, even nonmonotone, reports. Follow [M19–M30](milestones.md) to see why a count and a matrix inequality suffice.
+
+## From a report to a prediction
+
+For M30 read [Watrous, Chapter 5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf), Theorems 5.35–5.36, on data processing and strong subadditivity. Condition on an extra classical register in a proof. Discarding that register cannot reduce conditional entropy. Use this direction to check why [giving away the starting sign](../science/prediction.md) bounds what a real tracker can predict.
+
+For a flip at arrival two in a four-input block, no opposite report gives $`h=5`$ and misses targets two and three. An opposite report on arrival two is early by one. Before arrival three the surviving changed branch has age one. Find it in the prefix Gram matrix, then explain why the age-zero branch must be included even though its flip has yet to affect the memory.
