@@ -1,0 +1,12 @@
+# Quantum Tracking Latency
+
+A fair Markov sign emits one of two known pure qubit states with squared overlap one half. Every sign requires an irreversible answer by its deadline. Compare long-run mean errors per expected flip, taking the rare-switch limit last.
+
+- Start with [the result](README.md) and [the proof map](science/README.md).
+- What is optimized and why does one classical bit suffice immediately? [Experiment and block lemma](science/model.md).
+- How can one qubit reach the delayed optimum? [Unitary, click amplitudes, recurrence and cost](science/receiver.md).
+- Why can no larger memory improve the leading coefficient? [Causal count argument](science/converse.md) then [positive witness and equality](science/certificate.md).
+- What about arbitrary classical measurements? [Classical tree compactness and likelihood bound](science/classical.md). The lower bound 0.94246 is not an equality claim. The quantum coefficient is approximately 0.718438.
+- What has been shown for related sources? [Prior work and distinctions](references/README.md) and [BibTeX](references/references.bib).
+- To study the argument, use the [textbook bridge](learning/README.md) and [milestones](learning/milestones.md).
+- To reproduce the checks, start with [instructions](verification/README.md) and [code](verification/check.py). Finite examples do not replace the analytic limits.
