@@ -1,0 +1,91 @@
+name: Hosted mathematics (validation only)
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/capture_hosted_math.cjs'
+      - 'verification/hosted_math/check_rendered_math.py'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: >-
+      github.repository == 'GoGoKo699/Quantum-Tracking-Latency' &&
+      !github.event.repository.private &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.base_ref == github.event.repository.default_branch &&
+      startsWith(github.head_ref, 'merlin/validation-') &&
+      github.event.pull_request.changed_files == 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CAPTURE_REVISION: 'a0b03c3f3d8160f0e02429f710cac6c81f948200'
+      PROOF_PAGE: 'science/model.md'
+    steps:
+      - name: Check out validation helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: validation
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/hosted_math/capture_hosted_math.cjs
+            /verification/hosted_math/check_rendered_math.py
+          persist-credentials: false
+      - name: Check out exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Verify both checkouts and both helper digests
+        run: |
+          test "$(git -C checked-source rev-parse HEAD)" = "$CAPTURE_REVISION"
+          test "$(git -C validation rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          sha256sum --check --strict <<'DIGESTS'
+          9c9a00cab439b627199892efee6b2c7fa405b6ef9024ece494d6da0052967484  validation/verification/hosted_math/capture_hosted_math.cjs
+          edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  validation/verification/hosted_math/check_rendered_math.py
+          DIGESTS
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned capture runtime on stock runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Compare all pages at both widths, starting with README and proof
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          cat > "$RUNNER_TEMP/targets.json" <<'TARGETS'
+          {"schema_version": 1, "expressions": [{"path": "science/classical.md", "index": 5, "source_sha256": "f8f0a44acadf50625f88ea8d3d0dfd8bea31c721868e0ceffc71acaf35c6dcc0", "required_text": ["0.94246"]}, {"path": "science/model.md", "index": 15, "source_sha256": "26702e8fb4538496fe9332843efb5a6bbf6bbb82cedfbbbfe21637a69614e92c", "required_text": ["0.718437975", "0.94246"]}, {"path": "science/receiver.md", "index": 10, "source_sha256": "ca8d3e2671be44f5ad50cc31cf0898fc5b0fef1cbecf567ca4ae8af7c5774045", "required_text": ["0.7184379748228956"]}, {"path": "science/receiver.md", "index": 121, "source_sha256": "6efa9530a35084a4756d6751ab4bb51da5e5531a1ea8faf1ed3ad7f43f384ffe", "required_text": ["0.4202427640119451", "0.7184379748228956"]}]}
+          TARGETS
+          capture() {
+            node validation/verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --proof-page "$PROOF_PAGE" --contract "$RUNNER_TEMP/targets.json" "$@"
+          }
+          capture --output "$RUNNER_TEMP/hosted-math-first" || {
+            status=$?
+            report="$RUNNER_TEMP/hosted-math-first/hosted-report.json"
+            if test "$status" = 1 && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("retryable_gateway") is not True)' "$report"; then
+              capture --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Retain actual captures and comparison reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-math
+            ${{ runner.temp }}/hosted-math-first
+          if-no-files-found: error
+          retention-days: 14
