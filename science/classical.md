@@ -12,6 +12,8 @@ Suppose $`c=s=1/\sqrt{2}`$. A receiver can choose each carrier's measurement usi
 \ =\ 0.94246.
 ```
 
+The [companion construction](classical-delay.md) proves that the limit exists and is strictly below 0.946708. It uses the same single-flip sum defined below.
+
 The key constraint comes from using the same record for consecutive decisions. The last carrier available to decide $`X_t`$ also contributes to the evidence for $`X_{t+1}`$. We track both roles with one likelihood statistic.
 
 ## A finite block and the classical restriction

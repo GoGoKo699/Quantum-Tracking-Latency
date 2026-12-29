@@ -6,7 +6,7 @@ A fair Markov sign emits one of two known pure qubit states with squared overlap
 - What is optimized and why does one classical bit suffice immediately? [Experiment and block lemma](science/model.md).
 - How can one qubit reach the delayed optimum? [Unitary, click amplitudes, recurrence and cost](science/receiver.md).
 - Why can no larger memory improve the leading coefficient? [Causal count argument](science/converse.md) then [positive witness and equality](science/certificate.md).
-- What about arbitrary classical measurements? [Classical tree compactness and likelihood bound](science/classical.md). The lower bound 0.94246 is not an equality claim. The quantum coefficient is approximately 0.718438.
+- What about arbitrary classical measurements? [Classical tree compactness and likelihood bound](science/classical.md). The limit lies between 0.94246 and 0.946708. See the [two-bit construction and renewal proof](science/classical-delay.md). The quantum coefficient is approximately 0.718438.
 - What has been shown for related sources? [Prior work and distinctions](references/README.md) and [BibTeX](references/references.bib).
 - To study the argument, use the [textbook bridge](learning/README.md) and [milestones](learning/milestones.md).
 - To reproduce the checks, start with [instructions](verification/README.md) and [code](verification/check.py). Finite examples do not replace the analytic limits.

@@ -10,6 +10,7 @@ Consider an isolated switch. The last three inputs are old, new, new. A one-step
 | How can one qubit redistribute click times? | [Physical update, stationary error and rare changes](receiver.md) |
 | Could arbitrary quantum processing beat this update? | [Count the opposite reports and retain the input overlaps](converse.md) |
 | What fixes the exact minimum? | [A positive matrix inequality saturated by the receiver](certificate.md) |
+| Can a classical tracker benefit from waiting? | [Four-state measurement and a finite-block characterization](classical-delay.md) |
 | Can unlimited classical histories imitate it? | [Likelihood recursion and two rational tangents](classical.md) |
 | How much predictive information survives sharp tracking? | [First opposite reports, equality and conditional entropy](prediction.md) |
 
@@ -21,6 +22,6 @@ The one-qubit update makes two paths to a click interfere. One amplitude comes f
 
 ## Meaning of the separation
 
-With immediate decisions, coherent storage cannot improve the leading error. With one extra arrival, the saving against every classical policy is at least 0.224 errors per expected flip in the limiting comparison. The absolute per-slot saving still vanishes with the switch probability. Delaying a classical report alone leaves its content unchanged. The gain here comes from retaining an amplitude until the next interaction.
+With immediate decisions, coherent storage cannot improve the leading error. With one extra arrival, the saving against every classical policy is at least 0.224 errors per expected flip in the limiting comparison. The absolute per-slot saving still vanishes with the switch probability. A classical receiver can also improve by using the extra observation to decide whether a detected change began on the preceding tick. Keeping a quantum amplitude yields a further improvement.
 
 A larger delay, an imperfect memory, mixed emissions or a different overlap changes the optimization. In particular, the polynomial sign test in the certificate uses squared overlap one half. See [prior work and limits](../references/README.md) for the distinction from estimating one boundary or extracting work.

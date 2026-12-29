@@ -172,19 +172,19 @@ Builds on M07, M13 · W 1.2, 2.3 · [Classical](../science/classical.md)
 
 ### M28 · Which histories matter at a deadline?
 
-Update the unresolved likelihood mass on unchanged histories. Use the overlap to limit evidence available after a single measurement.
+Update the unresolved likelihood mass on unchanged histories. Use the overlap to limit evidence available after a single measurement. Check that the two confidence values in the [four-state policy](../science/classical-delay.md) saturate the overlap constraint.
 
 Builds on M05, M27 · W 3.2 · [Classical](../science/classical.md)
 
 ### M29 · Why does the same record constrain successive reports?
 
-Combine the two possible target labels with the drift in square-root likelihood. Telescope the rational tangent bound.
+Combine the two possible target labels with the drift in square-root likelihood. Telescope the rational tangent bound. In the [stationary calculation](../science/classical-delay.md), separate a late correction from a premature report and recover the coefficient 0.94670764.
 
 Builds on M18, M28 · W 1.2 · [Classical](../science/classical.md)
 
 ### M30 · When is a qubit worth keeping?
 
-Reconcile the immediate benchmark, one-slot equality and classical gap. Explain why their scope excludes finite-rate optimality and a universal overlap law.
+Choose a late deadline in the [finite-tree argument](../science/classical-delay.md) and budget the boundary loss while waiting for a known sign. Reconcile the immediate benchmark, one-slot equality and classical gap. Explain why their scope excludes finite-rate optimality and a universal overlap law.
 
 Builds on M15, M26, M29 · W 2.2–2.3 · [Synthesis](../science/README.md)
 

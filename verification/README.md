@@ -29,3 +29,7 @@ No data, sampling, network calls during the test or specialized hardware are nee
 ## Check the first-report boundary
 
 Run `python verification/prefix.py`. For blocks of four and nine, [this independent test](prefix.py) uses complex unitary updates, both with and without false alarms. It constructs the full first-report effects, including the no-report outcome, and separately evolves every silent prefix. The two Gram calculations agree within $`10^{-12}`$ after subtracting the extra endpoint. The check fails if that subtraction is omitted. These finite identities test the indexing in the [prediction proof](../science/prediction.md). The limiting uniqueness argument is analytic.
+
+## Two-bit delayed receiver
+
+Run `python verification/classical_delay.py` from the root. The [script](classical_delay.py) constructs an isometry for each confidence value, applies it to each actual incoming state and solves the eight-state stationary equations. It includes consecutive switches. The three switch probabilities are 0.001, 0.00001 and 0.0000001. Normalized errors approach 0.94670764. Reversing the click decision while preserving the memory update gives about 1.16622 instead. These checks address the [achievable coefficient](../science/classical-delay.md). They cannot establish optimality of the policy.
