@@ -27,3 +27,7 @@ The specific contribution is the joint comparison of two deadlines under one per
 ## Predictive work at the tracking optimum
 
 The [work model](https://github.com/GoGoKo699/Quantum-Predictive-Work-Hierarchy/blob/8657208e729a3c46d73066f60d55e36a39032979/science/model.md) fixes the pre-input convention. Its hierarchy optimizes prediction without a reporting deadline. The [joint bound](../science/prediction.md) uses equality in the tracking certificate to constrain the memory of any instrument that also meets the error target. The textbook ingredients are the channel and conditioning results in the [learning guide](../learning/README.md).
+
+## One-slot classical improvement
+
+The [two-bit measurement policy](../science/classical-delay.md) targets repeated final reports under stationary Hamming loss. It uses both the old confidence and the new outcome. Its block characterization restarts after a conclusive observation and charges every intervening label. Recovering one change point or maximizing mean work would score those decisions differently.

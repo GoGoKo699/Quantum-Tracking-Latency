@@ -30,3 +30,9 @@ A single switch is a useful example. The [model](../science/model.md) justifies 
 For M30 read [Watrous, Chapter 5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf), Theorems 5.35–5.36, on data processing and strong subadditivity. Condition on an extra classical register in a proof. Discarding that register cannot reduce conditional entropy. Use this direction to check why [giving away the starting sign](../science/prediction.md) bounds what a real tracker can predict.
 
 For a flip at arrival two in a four-input block, no opposite report gives $`h=5`$ and misses targets two and three. An opposite report on arrival two is early by one. Before arrival three the surviving changed branch has age one. Find it in the prefix Gram matrix, then explain why the age-zero branch must be included even though its flip has yet to affect the memory.
+
+## Decide when to backdate a change
+
+For M28–M30, use Chapter 2 again. Verify that the two amplitude vectors in the [classical policy](../science/classical-delay.md) have the same Gram matrix as the carriers. Replace the confidence bit by a constant and explain which choice the receiver loses. Then calculate the report probabilities from the eight-state chain in the [script](../verification/classical_delay.py). Only four states belong to the receiver. The hidden sign doubles the state count for analysis.
+
+For the block argument use the same isometry idea to construct an unambiguous measurement. Check why solving only a finite block with a known starting sign would give a bound in just one direction. The saved answer covers the uncertain interval until the next conclusive observation.

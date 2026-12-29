@@ -33,11 +33,11 @@ Let $`r`$ solve $`r(1+cr)^2=c`$ on the positive real line. Then
 \lim_{p\downarrow0} R_Q(p,1)/p
 &=\alpha=r^2+\frac{1-cr}{1+cr}
 \approx 0.718437975,\\
-\liminf_{p\downarrow0} R_C(p,1)/p&\ge 0.94246 .
+\lim_{p\downarrow0} R_C(p,1)/p&=\gamma_C\in[0.94246,0.946708].
 \end{aligned}
 ```
 
-The [receiver](receiver.md) attains the quantum coefficient with one retained qubit and a sign bit. The [quantum converse](converse.md) and [classical bound](classical.md) use the reduction below. Early reporting gives a normalized one-slot classical limsup at most one. The precise delayed classical optimum and the finite-rate optima remain open here.
+The [receiver](receiver.md) attains the quantum coefficient with one retained qubit and a sign bit. The [quantum converse](converse.md) and [classical bound](classical.md) use the reduction below. The [two-bit policy and renewal argument](classical-delay.md) give the classical upper bound and existence of the limit. Its exact value and the finite-rate optima remain open here.
 
 ## Known previous sign reduction
 
