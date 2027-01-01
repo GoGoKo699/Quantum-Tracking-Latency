@@ -11,3 +11,6 @@ A fair Markov sign emits one of two known pure qubit states with squared overlap
 - To study the argument, use the [textbook bridge](learning/README.md) and [milestones](learning/milestones.md).
 - To reproduce the checks, start with [instructions](verification/README.md) and [code](verification/check.py). Finite examples do not replace the analytic limits.
 - Can sharp tracking preserve the work of the delayed receiver? [Sharp work bound](science/prediction.md) and [finite prefix check](verification/prefix.py). The bound uses only classical reports and permits arbitrary finite retained memory.
+
+Can a dephasing memory still track a switch?
+A single retained qubit preserving just half its off-diagonal amplitude each tick still beats every classical-record tracker with one tick of delay in the rare-flip limit. See science/dephased-tracker.md for the assumptions and proof, learning/README.md for the intuition and verification/check_dephased_tracker.py for the finite check.

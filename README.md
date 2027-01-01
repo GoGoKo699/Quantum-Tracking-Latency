@@ -22,6 +22,12 @@ Imagine that the sign changes on Tuesday. A receiver using one tick of delay rep
 
 The [predictive work problem](https://github.com/GoGoKo699/Quantum-Predictive-Work-Hierarchy) scores the same stream just before each arrival. The receiver at $`r=0`$ makes one error per flip in the limit. Tuning it to the sharp tracking error costs about $`0.195865p`$ in predictive work per tick. **No causal instrument can reduce this leading cost while keeping the sharp error.** The [proof](science/prediction.md) uses the first opposite report to determine what can remain in memory.
 
+## Can a dephasing memory still track a switch?
+
+A single retained qubit preserving just half its off-diagonal amplitude each tick still beats every classical-record tracker with one tick of delay in the rare-flip limit.
+
+[Derivation](science/dephased-tracker.md) · [Worked connection](learning/README.md) · [Finite check](verification/check_dephased_tracker.py)
+
 ## Reading routes
 
 - [Scientific account](science/README.md) · [Experiment and theorem](science/model.md) · [Sharp lower bound](science/certificate.md)
