@@ -25,3 +25,7 @@ The one-qubit update makes two paths to a click interfere. One amplitude comes f
 With immediate decisions, coherent storage cannot improve the leading error. With one extra arrival, the saving against every classical policy is at least 0.224 errors per expected flip in the limiting comparison. The absolute per-slot saving still vanishes with the switch probability. A classical receiver can also improve by using the extra observation to decide whether a detected change began on the preceding tick. Keeping a quantum amplitude yields a further improvement.
 
 A larger delay, an imperfect memory, mixed emissions or a different overlap changes the optimization. In particular, the polynomial sign test in the certificate uses squared overlap one half. See [prior work and limits](../references/README.md) for the distinction from estimating one boundary or extracting work.
+
+## [Can a dephasing memory still track a switch?](dephased-tracker.md)
+
+A single retained qubit preserving just half its off-diagonal amplitude each tick still beats every classical-record tracker with one tick of delay in the rare-flip limit.

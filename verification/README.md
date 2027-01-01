@@ -33,3 +33,7 @@ Run `python verification/prefix.py`. For blocks of four and nine, [this independ
 ## Two-bit delayed receiver
 
 Run `python verification/classical_delay.py` from the root. The [script](classical_delay.py) constructs an isometry for each confidence value, applies it to each actual incoming state and solves the eight-state stationary equations. It includes consecutive switches. The three switch probabilities are 0.001, 0.00001 and 0.0000001. Normalized errors approach 0.94670764. Reversing the click decision while preserving the memory update gives about 1.16622 instead. These checks address the [achievable coefficient](../science/classical-delay.md). They cannot establish optimality of the policy.
+
+## Can a dephasing memory still track a switch?
+
+From the project root run `python3 verification/check_dephased_tracker.py` with assertions enabled. Expect `OK` on the final line. The [derivation](../science/dephased-tracker.md) explains the finite example and its limits.

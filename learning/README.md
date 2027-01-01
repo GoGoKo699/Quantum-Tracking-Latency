@@ -36,3 +36,9 @@ For a flip at arrival two in a four-input block, no opposite report gives $`h=5`
 For M28–M30, use Chapter 2 again. Verify that the two amplitude vectors in the [classical policy](../science/classical-delay.md) have the same Gram matrix as the carriers. Replace the confidence bit by a constant and explain which choice the receiver loses. Then calculate the report probabilities from the eight-state chain in the [script](../verification/classical_delay.py). Only four states belong to the receiver. The hidden sign doubles the state count for analysis.
 
 For the block argument use the same isometry idea to construct an unambiguous measurement. Check why solving only a finite block with a known starting sign would give a bound in just one direction. The saved answer covers the uncertain interval until the next conclusive observation.
+
+## Can a dephasing memory still track a switch?
+
+Follow the off-diagonal entry through one silent update and one storage step. The diagonal survives but the coherence is halved. Compare the rare-flip error coefficient with the lower bound for classical records.
+
+[Follow the argument](../science/dephased-tracker.md) · [Check the example](../verification/check_dephased_tracker.py)
